@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recipe Book - Apple Crisp</title>
-  
+  <title>Recipe Book</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Recipe Book - Apple Crisp">
-  <meta property="og:description" content="A delicious and easy apple crisp recipe.">
+  <meta property="og:title" content="Recipe Book">
+  <meta property="og:description" content="Browse, search, and filter delicious recipes.">
   <meta property="og:url" content="https://yourgithubusername.github.io/wdd131/recipes/">
-  <meta property="og:image" content="apple-crisp.jpg">
+  <meta property="og:image" content="./images/apple-crisp.jpg">
 
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css">
+  <script src="recipes.js" defer></script>
 </head>
 <body>
 
@@ -31,33 +32,15 @@
 
   <main>
     <section class="search-section">
-      <form>
-        <input type="text" placeholder="Find a recipe">
-        <button type="submit">
+      <form id="search-form">
+        <input id="search-input" type="text" placeholder="Find a recipe" aria-label="Find a recipe">
+        <button type="submit" aria-label="Search recipes">
           <img src="search.svg" alt="Search Icon">
         </button>
       </form>
     </section>
 
-    <section class="recipe-card">
-      <img src="apple-crisp.jpg" alt="Apple Crisp Image" class="recipe-img">
-      
-      <div class="recipe-info">
-        <span class="category">dessert</span>
-        <h2>Apple Crisp</h2>
-        <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
-          <span aria-hidden="true" class="icon-star">⭐</span>
-          <span aria-hidden="true" class="icon-star">⭐</span>
-          <span aria-hidden="true" class="icon-star">⭐</span>
-          <span aria-hidden="true" class="icon-star">⭐</span>
-          <span aria-hidden="true" class="icon-star-empty">☆</span>
-        </span>
-
-        <p class="description">
-          This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.
-        </p>
-      </div>
-    </section>
+    <section id="recipe-list" aria-live="polite"></section>
   </main>
 
   <footer>
