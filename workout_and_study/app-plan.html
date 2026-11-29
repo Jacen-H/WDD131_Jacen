@@ -1,0 +1,53 @@
+Purpose
+This web app helps busy college students build structured study or workout blocks based on their available time, energy or difficulty level, and focus goal. It is designed for students balancing classes, work, and health who want a quick, realistic plan without spending extra time organizing tasks. The app dynamically generates a tailored session list and calculates total time so users can start right away.
+
+Description of the Dynamic Elements
+Mode & Filter Controls: Users select whether they want a Study or Workout session, pick a target duration (such as 20, 30, or 45 minutes), and choose a difficulty or intensity level (such as Light, Moderate, or High).
+Data Structure: Store activities in an array of objects, where each object holds properties like id, title, mode ("study" or "workout"), duration (in minutes), intensity ("light", "moderate", "high"), and tip.
+Array Methods & Conditionals:
+Use .filter() to match items by the chosen mode and intensity.
+Use conditional branching (if / else) to adjust selection rules when available time is short, when no exact match exists (falling back to nearby intensity items), or when a session exceeds or falls short of the target minutes.
+Use .reduce() to sum the total minutes of the selected session.
+Use .forEach() (or .map()) to render each activity card or checklist row in the DOM.
+DOM Interaction: Listen for form submission or button/select changes, update the session list and total-time summary in the DOM, and allow users to check off completed blocks or regenerate a new mix.
+
+START
+1. Define `activities` array containing objects for study blocks and workout moves/sets.
+2. Select DOM elements: mode control, target duration input/select, intensity select, generate button, results container, and summary readout.
+3. Attach event listener to the form/button for `submit` or `click`.
+
+WHEN user requests a session:
+4. Prevent default form reload.
+5. Read `selectedMode`, `targetMinutes`, and `selectedIntensity` from the DOM.
+6. Validate input:
+   - IF `targetMinutes` is missing, less than 5, or not a number:
+     Display a clear validation message in the DOM and STOP.
+
+7. Filter matching items:
+   - Filter `activities` where `item.mode === selectedMode` AND `item.intensity === selectedIntensity`.
+   - IF the filtered list is empty:
+     Filter `activities` using only `item.mode === selectedMode` as a fallback and note the broader intensity mix.
+
+8. Build a session within `targetMinutes`:
+   - Initialize `sessionItems = []` and `runningTotal = 0`.
+   - Loop through candidate items:
+     - IF `runningTotal + item.duration <= targetMinutes`:
+       Add `item` to `sessionItems`.
+       Update `runningTotal += item.duration`.
+     - ELSE IF `sessionItems.length === 0`:
+       Add the shortest matching `item` so the user still gets a starting block, and update `runningTotal`.
+
+9. Calculate final duration:
+   - Use `.reduce()` on `sessionItems` to compute `totalMinutes`.
+
+10. Render results to the DOM:
+    - Clear previous session output.
+    - Use `.forEach()` to create and append elements for each item in `sessionItems` (showing title, duration, and tip).
+    - Update the summary area with `totalMinutes` compared against `targetMinutes` (using `if / else` to note if the session fits within the window or is shorter than the cap).
+END
+
+Header: App title ("Study & Workout Session Builder") and short subtitle.
+Setup Controls: Mode toggle/selector, time budget, intensity/difficulty selector, and a "Build Session" button.
+Visual / Hero Area: At least one relevant image (for example, a clean study desk or workout scene) sized responsively so performance and accessibility stay high.
+Generated Session Area: Summary bar (total minutes + status message) above a stacked list of session blocks that expands into a multi-column grid on wider screens.
+Footer: Project/author info and valid HTML/CSS note.
