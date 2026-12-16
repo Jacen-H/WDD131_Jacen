@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study & Workout Session Builder for busy college students. Generate realistic study or fitness blocks tailored to your available time and energy.">
+  <title>Study &amp; Workout Session Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to session builder</a>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="hero-copy">
+        <span class="badge">Student Focus &amp; Fitness Planner</span>
+        <h1>Study &amp; Workout Session Builder</h1>
+        <p>Turn tight breaks between classes into structured, realistic action blocks. Pick your mode, time budget, and energy level to start immediately.</p>
+      </div>
+
+      <figure class="hero-visual">
+        <svg viewBox="0 0 360 220" width="360" height="220" role="img" aria-labelledby="hero-img-title hero-img-desc">
+          <title id="hero-img-title">Balanced college desk and fitness timer illustration</title>
+          <desc id="hero-img-desc">A clean illustration showing a study notebook, coffee mug, dumbbell, and countdown timer representing balanced academic and physical sessions.</desc>
+          <rect x="8" y="8" width="344" height="204" rx="20" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2" />
+          <rect x="34" y="44" width="110" height="132" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5" />
+          <line x1="52" y1="72" x2="124" y2="72" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
+          <line x1="52" y1="94" x2="112" y2="94" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="52" y1="114" x2="120" y2="114" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="58" cy="144" r="8" fill="#10b981" />
+          <path d="M54 144 l3 3 l6 -6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="74" y1="144" x2="118" y2="144" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="185" cy="110" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+          <circle cx="185" cy="110" r="36" fill="none" stroke="#4f46e5" stroke-width="5" stroke-dasharray="165 65" stroke-linecap="round" />
+          <line x1="185" y1="110" x2="185" y2="86" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+          <line x1="185" y1="110" x2="203" y2="110" stroke="#0d9488" stroke-width="3" stroke-linecap="round" />
+          <circle cx="185" cy="110" r="4" fill="#0f172a" />
+          <rect x="252" y="84" width="14" height="52" rx="4" fill="#0d9488" />
+          <rect x="268" y="92" width="10" height="36" rx="3" fill="#115e59" />
+          <rect x="278" y="105" width="26" height="10" fill="#334155" />
+          <rect x="304" y="92" width="10" height="36" rx="3" fill="#115e59" />
+          <rect x="316" y="84" width="14" height="52" rx="4" fill="#0d9488" />
+        </svg>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="controls-card" aria-labelledby="setup-heading">
+      <h2 id="setup-heading" class="section-title">1. Customize Your Session</h2>
+
+      <form id="session-form" novalidate>
+        <div class="controls-grid">
+          <fieldset class="control-group">
+            <legend class="control-label">Session Mode</legend>
+            <div class="mode-toggle" role="radiogroup" aria-label="Select session mode">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="study" checked>
+                <span>📚 Study Block</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="mode" value="workout">
+                <span>💪 Workout</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="control-group">
+            <label for="duration-input" class="control-label">Available Time (Minutes)</label>
+            <div class="duration-wrapper">
+              <input type="number" id="duration-input" name="duration" min="5" max="180" step="5" value="30" required aria-describedby="duration-hint">
+              <div class="preset-buttons" aria-label="Quick duration presets">
+                <button type="button" class="preset-btn" data-minutes="15">15m</button>
+                <button type="button" class="preset-btn active" data-minutes="30">30m</button>
+                <button type="button" class="preset-btn" data-minutes="45">45m</button>
+                <button type="button" class="preset-btn" data-minutes="60">60m</button>
+              </div>
+            </div>
+            <span id="duration-hint" class="field-hint">Enter at least 5 minutes.</span>
+          </div>
+
+          <div class="control-group">
+            <label for="intensity-select" class="control-label">Energy / Intensity Level</label>
+            <select id="intensity-select" name="intensity">
+              <option value="light">Light</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="validation-message" class="validation-error" role="alert" aria-live="assertive" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="generate-btn" class="btn-primary">Build Session</button>
+          <button type="button" id="shuffle-btn" class="btn-secondary">Shuffle New Mix</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="summary-bar" aria-live="polite">
+        <div class="summary-header">
+          <div>
+            <h2 id="results-heading" class="section-title">2. Your Tailored Plan</h2>
+            <p id="summary-status" class="summary-status">Ready to build your first session.</p>
+          </div>
+          <div class="time-pill">
+            <span class="time-label">Total Planned</span>
+            <strong id="total-minutes-display">0 / 30 min</strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="completion-readout" class="completion-text">0 of 0 blocks completed</p>
+      </div>
+
+      <div id="session-list" class="session-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Study &amp; Workout Session Builder</strong> &mdash; Built for busy college schedules.</p>
+      <p class="footer-meta">Valid Semantic HTML5 &bull; Responsive CSS Grid &bull; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
